@@ -469,6 +469,9 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0ka3"]
+size = Vector2(142, 130)
+
 [node name="Node2D" type="Node2D" unique_id=1170001839]
 texture_filter = 1
 script = ExtResource("1_wtcfe")
@@ -478,10 +481,12 @@ texture_filter = 1
 position = Vector2(100, 100)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_wtcfe")
-animation = &"run"
-frame_progress = 0.21315363
-script = ExtResource("1_wtcfe")
+animation = &"lying_down"
+frame_progress = 0.28372923
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1480628795]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=401530254]
+visible = false
+position = Vector2(105, 111)
+shape = SubResource("RectangleShape2D_x0ka3")
