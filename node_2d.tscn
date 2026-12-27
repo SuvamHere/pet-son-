@@ -482,7 +482,7 @@ position = Vector2(100, 100)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_wtcfe")
 animation = &"lying_down"
-frame_progress = 0.26620623
+frame_progress = 0.7069607
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1480628795]
 

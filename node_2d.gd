@@ -50,7 +50,7 @@ func _ready():
 	screen_size = Vector2(DisplayServer.screen_get_size())
 	_setup_motivation_label()
 	animated_sprite.play("sitting")
-	_apply_animatipn(ANIMATIONS[anim_index], true)
+	_apply_animation(ANIMATIONS[anim_index], true)
 	
 func _setup_motivation_label() -> void:
 	motivation_label = Label.new()
@@ -64,8 +64,11 @@ func _setup_motivation_label() -> void:
 	motivation_label.add_theme_color_override("outline_size",4)
 	add_child(motivation_label)
 	
-	
-	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		_next_animation(true)
+	elif event.is_action_pressed("ui_accept"):
+		_next_animation(true)
 	
 	
 func _physics_process(delta: float) -> void:
