@@ -69,6 +69,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_next_animation(true)
 	elif event.is_action_pressed("ui_accept"):
 		_next_animation(true)
+		
+func _next_animation(show_note: bool = false) -> void:
+	anim_index = (anim_index + 1) % ANIMATIONS.size()
+	_apply_animation(ANIMATIONS[anim_index], show_note)		
 	
 	
 func _physics_process(delta: float) -> void:
