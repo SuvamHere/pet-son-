@@ -156,7 +156,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_moving:
 		window_position += direction * speed * delta
-
+ 
 	window_position.x = clamp(window_position.x, 0, screen_size.x - window_size.x)
 	window_position.y = clamp(window_position.y, 0, screen_size.y - window_size.y)
 
@@ -167,5 +167,5 @@ func _physics_process(delta: float) -> void:
 
 	if is_moving and direction.x != 0:
 		animated_sprite.flip_h = direction.x < 0
-
+ 
 	DisplayServer.window_set_position(Vector2i(window_position))
