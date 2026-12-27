@@ -46,8 +46,27 @@ var motivation_label: Label
 
 
 func _ready():
+	rng.randomize()
 	screen_size = Vector2(DisplayServer.screen_get_size())
+	_setup_motivation_label()
 	animated_sprite.play("sitting")
+	_apply_animatipn(ANIMATIONS[anim_index], true)
+	
+func _setup_motivation_label() -> void:
+	motivation_label = Label.new()
+	motivation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	motivation_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	motivation_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	motivation_label.position = Vector2(10,6)
+	motivation_label.size = Vector2(window_size.x - 20,48)
+	motivation_label.add_theme_color_override("font_color", Color.WHITE)
+	motivation_label.add_theme_color_override("font_outline_color",Color.BLACK)
+	motivation_label.add_theme_color_override("outline_size",4)
+	add_child(motivation_label)
+	
+	
+	
+	
 	
 func _physics_process(delta: float) -> void:
 	var window_position = Vector2(DisplayServer.window_get_position())	
